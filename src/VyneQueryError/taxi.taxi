@@ -4,7 +4,9 @@ namespace com.orbitalhq.errors {
    // Empty base type
    model Error {}
 
-   @taxi.http.ResponseCode(401)
+   // 403, not 401: the caller is known but isn't allowed to do this (eg: refused by a policy).
+   // Callers who aren't signed in are rejected with 401 before a query runs.
+   @taxi.http.ResponseCode(403)
    model NotAuthorizedError inherits Error {
      message: ErrorMessage
    }
