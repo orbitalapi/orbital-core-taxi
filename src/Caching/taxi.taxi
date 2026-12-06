@@ -5,7 +5,13 @@ namespace com.orbitalhq.caching {
       Disabled
    }
    annotation Cache {
+      [[ The name of the cache, eg. `@Cache("myCache")`. Queries that use the same name share a cache,
+      isolated from other caches on the same connection. When omitted, the connection's shared cache is used. ]]
+      value : String?
       mode: CachePolicy = CachePolicy.Enabled
+      [[ The name of the connection (eg., Hazelcast), defined in the workspace's connections config, that provides the cache.
+      When omitted, the workspace's default cache connection is used, or Orbital's in-process cache
+      if no default connection is defined. ]]
       connection : String?
       [[ If an entry is not accessed (read or write) for this duration, it is evicted from the cache ]]
       maxIdleSeconds: Int = 180
